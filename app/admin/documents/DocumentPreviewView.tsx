@@ -640,8 +640,27 @@ export async function DocumentPreviewView({
               </div>
               ) : (
                 <div style={{ width: "100%" }}>
-                  <div style={{ fontWeight: 600, marginBottom: 4 }}>{t.signature}</div>
-                  <div className="signature-box signature-box-lg" />
+                  <div className="signature-dual">
+                    {[
+                      { label: t.sender, company: fromName },
+                      { label: t.receiver, company: deliveredToName },
+                    ].map(({ label, company }) => (
+                      <div className="signature-dual-col" key={label}>
+                        <div style={{ fontWeight: 600 }}>{label}</div>
+                        {company && <div>{company}</div>}
+                        <div className="signature-box signature-box-lg" />
+                        <div>
+                          <span style={{ display: "inline-block", width: 72 }}>{t.name}</span>:
+                        </div>
+                        <div>
+                          <span style={{ display: "inline-block", width: 72 }}>{t.position}</span>:
+                        </div>
+                        <div>
+                          <span style={{ display: "inline-block", width: 72 }}>{t.date}</span>:
+                        </div>
+                      </div>
+                    ))}
+                  </div>
                 </div>
               )
             ) : (
