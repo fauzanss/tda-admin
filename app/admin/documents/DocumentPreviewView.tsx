@@ -642,21 +642,26 @@ export async function DocumentPreviewView({
                 <div style={{ width: "100%" }}>
                   <div className="signature-dual">
                     {[
-                      { label: t.sender, company: fromName },
-                      { label: t.receiver, company: deliveredToName },
-                    ].map(({ label, company }) => (
+                      {
+                        label: t.sender,
+                        company: company?.companyName ?? "PT. TRANSFORMASI DIGITAL ABADI",
+                        name: "Realdi Adithya Saputra",
+                        position: "Sales & Marketing",
+                      },
+                      { label: t.receiver, company: deliveredToName, name: "", position: "" },
+                    ].map(({ label, company, name, position }) => (
                       <div className="signature-dual-col" key={label}>
                         <div style={{ fontWeight: 600 }}>{label}</div>
                         {company && <div>{company}</div>}
                         <div className="signature-box signature-box-lg" />
                         <div>
-                          <span style={{ display: "inline-block", width: 72 }}>{t.name}</span>:
+                          <span style={{ display: "inline-block", width: 72 }}>{t.name}</span>: {name}
                         </div>
                         <div>
-                          <span style={{ display: "inline-block", width: 72 }}>{t.position}</span>:
+                          <span style={{ display: "inline-block", width: 72 }}>{t.position}</span>: {position}
                         </div>
                         <div>
-                          <span style={{ display: "inline-block", width: 72 }}>{t.date}</span>:
+                          <span style={{ display: "inline-block", width: 72 }}>{t.date}</span>: {formatLongDate(document.issueDate, locale)}
                         </div>
                       </div>
                     ))}
