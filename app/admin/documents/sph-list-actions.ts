@@ -4,15 +4,7 @@ import { destinationNameFilter, stringFieldInNames } from "@/lib/company-destina
 import { LIST_PAGE_SIZE, paginateTakePlusOne } from "@/lib/list-pagination";
 import { prisma } from "@/lib/prisma";
 import { notDeleted } from "@/lib/soft-delete";
-
-export type SphListItem = {
-  id: string;
-  documentNumber: string | null;
-  recipientCompany: string | null;
-  issueDate: Date;
-  updatedAt: Date;
-  status: "DRAFT" | "FINAL";
-};
+import { sphListSelect, toSphListItem, type SphListItem } from "@/lib/sph-list";
 
 export async function loadMoreSphDocuments(input: {
   skip: number;
@@ -38,15 +30,9 @@ export async function loadMoreSphDocuments(input: {
     orderBy: { createdAt: "desc" },
     skip,
     take: LIST_PAGE_SIZE + 1,
-    select: {
-      id: true,
-      documentNumber: true,
-      recipientCompany: true,
-      issueDate: true,
-      updatedAt: true,
-      status: true,
-    },
+    select: sphListSelect,
   });
 
-  return paginateTakePlusOne(rows, LIST_PAGE_SIZE);
+  const page = paginateTakePlusOne(rows, LIST_PAGE_SIZE);
+  return { items: page.items.map(toSphListItem), hasMore: page.hasMore };
 }

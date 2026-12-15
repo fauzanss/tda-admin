@@ -640,8 +640,32 @@ export async function DocumentPreviewView({
               </div>
               ) : (
                 <div style={{ width: "100%" }}>
-                  <div style={{ fontWeight: 600, marginBottom: 4 }}>{t.signature}</div>
-                  <div className="signature-box signature-box-lg" />
+                  <div className="signature-dual">
+                    {[
+                      {
+                        label: t.sender,
+                        company: company?.companyName ?? "PT. TRANSFORMASI DIGITAL ABADI",
+                        name: "Realdi Adithya Saputra",
+                        position: "Sales & Marketing",
+                      },
+                      { label: t.receiver, company: deliveredToName, name: "", position: "" },
+                    ].map(({ label, company, name, position }) => (
+                      <div className="signature-dual-col" key={label}>
+                        <div style={{ fontWeight: 600 }}>{label}</div>
+                        {company && <div>{company}</div>}
+                        <div className="signature-box signature-box-lg" />
+                        <div>
+                          <span style={{ display: "inline-block", width: 72 }}>{t.name}</span>: {name}
+                        </div>
+                        <div>
+                          <span style={{ display: "inline-block", width: 72 }}>{t.position}</span>: {position}
+                        </div>
+                        <div>
+                          <span style={{ display: "inline-block", width: 72 }}>{t.date}</span>: {formatLongDate(document.issueDate, locale)}
+                        </div>
+                      </div>
+                    ))}
+                  </div>
                 </div>
               )
             ) : (
@@ -664,7 +688,11 @@ export async function DocumentPreviewView({
                     <div>{t.headOfSales}</div>
                   </>
                 ) : (
-                  <div className="signature-box" style={{ width: 220 }} />
+                  <>
+                    <div className="signature-box" style={{ width: 220 }} />
+                    <div className="signature-name">{signerName}</div>
+                    <div>{t.headOfSales}</div>
+                  </>
                 )}
               </div>
             )}

@@ -225,10 +225,10 @@ function buildStrings(
       documentTitle: isBast
         ? locale === "EN"
           ? "HANDOVER MINUTES"
-          : "BERITA ACARA SERAH TERIMA"
+          : "BAST"
         : locale === "EN"
           ? "DELIVERY NOTE"
-          : "SURAT JALAN",
+          : "BAST",
       deliveryNoteNo: isBast
         ? locale === "EN"
           ? "BAST No."
