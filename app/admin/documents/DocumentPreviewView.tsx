@@ -688,7 +688,11 @@ export async function DocumentPreviewView({
                     <div>{t.headOfSales}</div>
                   </>
                 ) : (
-                  <div className="signature-box" style={{ width: 220 }} />
+                  <>
+                    <div className="signature-box" style={{ width: 220 }} />
+                    <div className="signature-name">{signerName}</div>
+                    <div>{t.headOfSales}</div>
+                  </>
                 )}
               </div>
             )}
