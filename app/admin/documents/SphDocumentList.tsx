@@ -6,10 +6,7 @@ import { useState } from "react";
 
 import { DeleteDocumentButton } from "@/app/admin/documents/DeleteDocumentButton";
 import { DuplicateDocumentButton } from "@/app/admin/documents/DuplicateDocumentButton";
-import {
-  loadMoreSphDocuments,
-  type SphListItem,
-} from "@/app/admin/documents/sph-list-actions";
+import { loadMoreSphDocuments } from "@/app/admin/documents/sph-list-actions";
 import { EmptyState } from "@/components/admin/EmptyState";
 import { Badge } from "@/components/ui/badge";
 import { Button, buttonVariants } from "@/components/ui/button";
@@ -26,6 +23,13 @@ import {
 import { cn } from "@/lib/cn";
 import { formatAppDateTime, formatAppLongDate } from "@/lib/datetime";
 import { getDocumentEditPath, getDocumentPreviewPath } from "@/lib/document-paths";
+import type { SphListItem } from "@/lib/sph-list";
+
+const idrFormatter = new Intl.NumberFormat("id-ID", {
+  style: "currency",
+  currency: "IDR",
+  maximumFractionDigits: 0,
+});
 
 export function SphDocumentList({
   initialDocuments,
@@ -64,6 +68,7 @@ export function SphDocumentList({
             <TableHead>No</TableHead>
             <TableHead>Company Name</TableHead>
             <TableHead>Date</TableHead>
+            <TableHead className="text-right">Total (before tax)</TableHead>
             <TableHead>Last Updated</TableHead>
             <TableHead>Status</TableHead>
             <TableHead>Actions</TableHead>
@@ -72,7 +77,7 @@ export function SphDocumentList({
         <TableBody>
           {documents.length === 0 && (
             <TableRow>
-              <TableCell colSpan={6} className="p-0">
+              <TableCell colSpan={7} className="p-0">
                 <EmptyState />
               </TableCell>
             </TableRow>
@@ -82,6 +87,9 @@ export function SphDocumentList({
               <TableCell>{doc.documentNumber ?? "-"}</TableCell>
               <TableCell>{doc.recipientCompany ?? "-"}</TableCell>
               <TableCell>{formatAppLongDate(doc.issueDate)}</TableCell>
+              <TableCell className="whitespace-nowrap text-right tabular-nums">
+                {idrFormatter.format(doc.totalBeforeTax)}
+              </TableCell>
               <TableCell>{formatAppDateTime(doc.updatedAt)}</TableCell>
               <TableCell>
                 <Badge variant={doc.status === "FINAL" ? "success" : "muted"}>

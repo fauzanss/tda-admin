@@ -6,6 +6,7 @@ import { CompanyListFilter } from "@/app/admin/documents/CompanyListFilter";
 import { DeleteDocumentButton } from "@/app/admin/documents/DeleteDocumentButton";
 import { DuplicateDocumentButton } from "@/app/admin/documents/DuplicateDocumentButton";
 import { SphDocumentList } from "@/app/admin/documents/SphDocumentList";
+import { sphListSelect, toSphListItem } from "@/lib/sph-list";
 import { asDocumentType } from "@/app/admin/documents/document-type";
 import { EmptyState } from "@/components/admin/EmptyState";
 import { PageHeader } from "@/components/admin/PageHeader";
@@ -108,14 +109,7 @@ export default async function DocumentListPage({
       },
       orderBy: { createdAt: "desc" },
       take: LIST_PAGE_SIZE + 1,
-      select: {
-        id: true,
-        documentNumber: true,
-        recipientCompany: true,
-        issueDate: true,
-        updatedAt: true,
-        status: true,
-      },
+      select: sphListSelect,
     });
     const { items, hasMore } = paginateTakePlusOne(rows, LIST_PAGE_SIZE);
 
@@ -124,7 +118,7 @@ export default async function DocumentListPage({
         {header}
         <SphDocumentList
           key={selectedCompany?.id ?? "all"}
-          initialDocuments={items}
+          initialDocuments={items.map(toSphListItem)}
           initialHasMore={hasMore}
           selectedCompanyId={selectedCompany?.id ?? ""}
           canWrite={canWrite}
