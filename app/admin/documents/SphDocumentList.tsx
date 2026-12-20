@@ -67,6 +67,7 @@ export function SphDocumentList({
           <TableRow>
             <TableHead>No</TableHead>
             <TableHead>Company Name</TableHead>
+            <TableHead>Jenis Pengadaan</TableHead>
             <TableHead>Date</TableHead>
             <TableHead className="text-right">Total (before tax)</TableHead>
             <TableHead>Last Updated</TableHead>
@@ -77,7 +78,7 @@ export function SphDocumentList({
         <TableBody>
           {documents.length === 0 && (
             <TableRow>
-              <TableCell colSpan={7} className="p-0">
+              <TableCell colSpan={8} className="p-0">
                 <EmptyState />
               </TableCell>
             </TableRow>
@@ -86,6 +87,13 @@ export function SphDocumentList({
             <TableRow key={doc.id}>
               <TableCell>{doc.documentNumber ?? "-"}</TableCell>
               <TableCell>{doc.recipientCompany ?? "-"}</TableCell>
+              <TableCell>
+                {doc.offerKind === "SERVICE" ? (
+                  <Badge className="bg-purple-100 text-purple-800">Service</Badge>
+                ) : (
+                  <Badge className="bg-green-100 text-green-800">Barang</Badge>
+                )}
+              </TableCell>
               <TableCell>{formatAppLongDate(doc.issueDate)}</TableCell>
               <TableCell className="whitespace-nowrap text-right tabular-nums">
                 {idrFormatter.format(doc.totalBeforeTax)}

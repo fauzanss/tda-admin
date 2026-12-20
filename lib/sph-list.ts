@@ -7,6 +7,7 @@ export type SphListItem = {
   issueDate: Date;
   updatedAt: Date;
   status: "DRAFT" | "FINAL";
+  offerKind: "PROCUREMENT" | "SERVICE";
   totalBeforeTax: number;
 };
 
@@ -17,6 +18,7 @@ export const sphListSelect = {
   issueDate: true,
   updatedAt: true,
   status: true,
+  offerKind: true,
   items: { select: { quantity: true, unitPrice: true } },
 } satisfies Prisma.SphSelect;
 
